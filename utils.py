@@ -85,6 +85,8 @@ class ProfileStates(StatesGroup):
 # --- Валидация телефона ---
 def validate_phone(phone: str) -> bool:
     """Валидация номера телефона"""
+    if not isinstance(phone, str) or not re.fullmatch(r"[0-9+() .-]+", phone):
+        return False
     clean_phone = re.sub(r'[^\d+]', '', phone)
     patterns = [
         r'^\+7\d{10}$',
